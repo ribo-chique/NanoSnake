@@ -5,7 +5,8 @@ Snakemake workflow for Nanopore direct RNA sequencing modification analysis. Mad
 A complete revamp of the sequencing workflow outlined [here](https://github.com/Thomson-RNA-Lab/Integrated-rRNA-snoRNA-seq)! Principle remain the same, by using IVT control sequences, we set a target sensitivity threshold in order to obtain a more stringent modification threshold for modkit pileup.
 This is built for HPC with SLURM scheduler, but can be adapted without job scheduling.
 
-## Key changes
+## Key differences
+- Aligner: At the moment I've built this to run bwa only because of collaborator requirements, but minimap2 need to be implemented.
 - Automated run: Scripts for different steps (eg basecall, align) are all joined together. No more starting and stopping.
 - Parallel job submission: Multiple samples are analysed together.
 - Auto-processing of IVT samples: The script recognises IVT samples by sample name; multiple IVT replicates are detected and merged to obtain an average sample for thresholding to occur.
@@ -25,4 +26,4 @@ Since this is built for HPC with SLURM scheduler, the set up for scheduler is op
 ## To be updated
 There are more improvements I want to make but I don't have the time
 - [ ] Select aligner in config: minimap2 & bwa
-- [ ] Select modkit versions: v0.6 is a bit of a pain for high sequencing depth datasets. I would rather run v0.5 than to mess with sub-sampling `.bam` to have lower depth, pileup on sub-samples, then merge pileup outputs
+- [ ] Stabilise modkit v0.6 for high read depth samples: v0.6 is a bit of a pain for high sequencing depth datasets. I would need to sub-sample `.bam` to have lower depth, pileup on sub-samples, then merge pileup outputs
